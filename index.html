@@ -10,10 +10,15 @@
 
 .auth-panel{margin:-7px 0 19px;padding:14px;border:1px solid #f4c45e44;border-radius:15px;background:#111827cc;display:grid;gap:10px}.auth-heading{display:flex;justify-content:space-between;gap:10px;align-items:center}.auth-heading b{color:var(--gold2);font-size:12px}.auth-heading span{color:var(--muted);font-size:10px;text-align:right}.auth-fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.auth-fields input{min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#080d18;color:#fff;font:inherit;font-size:11px}.auth-actions{display:flex;gap:8px}.auth-actions button,.auth-logout{border:0;border-radius:9px;padding:9px 14px;background:linear-gradient(#ffe5a0,#d69a36);color:#211606;font-size:11px;font-weight:900}.auth-actions button+button{background:#283247;color:#fff;border:1px solid var(--line)}.auth-message{font-size:11px;color:var(--gold2);min-height:14px}.auth-logout{justify-self:start;background:#30394c;color:#fff}.auth-panel.logged-in .auth-fields,.auth-panel.logged-in .auth-actions{display:none}@media(max-width:650px){.auth-fields{grid-template-columns:1fr}.auth-heading{align-items:flex-start;flex-direction:column}.auth-heading span{text-align:left}}
 
+
+.vip-card{margin:18px 0 8px;padding:18px;border:1px solid #f4c45e55;border-radius:17px;background:linear-gradient(115deg,#29243a,#151d2d);box-shadow:0 12px 30px #0004}
+.vip-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.vip-kicker{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:900}.vip-rank{font-size:18px;font-weight:1000;color:var(--gold2);margin-top:4px}.vip-level{border:1px solid #f4c45e77;color:var(--gold2);border-radius:10px;padding:7px 10px;font-size:11px;font-weight:900;white-space:nowrap}.vip-track{height:9px;border-radius:20px;background:#080d18;margin:13px 0 7px;overflow:hidden;border:1px solid #ffffff14}.vip-fill{height:100%;width:0;background:linear-gradient(90deg,#b77a2b,#ffe6a0);border-radius:20px;transition:width .4s}.vip-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px}.vip-reward{margin-top:10px;color:#d8ddec;font-size:11px}
+.audio-controls{display:flex;align-items:center;gap:8px}.audio-toggle{border:1px solid #f4c45e66;background:#f4c45e12;color:var(--gold2);padding:8px 10px;border-radius:10px;font-size:11px;font-weight:850;white-space:nowrap}.audio-controls input{width:72px;accent-color:#f4c45e}.audio-caption{font-size:9px;color:var(--muted)}
+@media(max-width:650px){.topbar{flex-wrap:wrap}.audio-controls{order:3;width:100%;justify-content:flex-end}.audio-controls input{width:100px}.vip-card{padding:15px}}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="brand">♛ ROYAL <span>CASINO</span></div><div class="wallet">CARTEIRA <b id="balance">1.000</b> créditos</div></header>
+<header class="topbar"><div class="brand">♛ ROYAL <span>CASINO</span></div><div class="wallet">CARTEIRA <b id="balance">1.000</b> créditos</div><div class="audio-controls"><button class="audio-toggle" id="audioToggle" type="button" aria-pressed="false">♫ Ativar som</button><input id="audioVolume" type="range" min="0" max="100" value="35" aria-label="Volume do cassino"><span class="audio-caption">VOLUME</span></div></header>
 <main class="wrap">
 <div class="welcome"><div class="hello"><small>SUA SALA VIP</small><h1>Bem-vindo, <span id="greeting">Jogador</span>!</h1><p>Escolha seu jogo e aproveite a experiência.</p></div><button class="profile" id="openProfile" type="button" aria-label="Editar perfil"><div class="avatar" id="profileAvatar">♛</div><div><b id="profileName">Jogador</b><small>Nível 1 · Membro VIP <span class="profile-edit">✎ editar</span></small></div></button></div>
 
@@ -34,13 +39,14 @@
 <nav class="nav"><button class="active" data-page="home">⌂ Início</button><button data-page="games">♛ Jogos</button><button data-page="ranking">🏆 Ranking</button></nav>
 <section id="home">
 <div class="hero"><small>♛ EXPERIÊNCIA EXCLUSIVA</small><h2>O seu lugar é na mesa.</h2><p>Entre no clima, teste sua sorte e acumule pontos no Royal Casino. Aqui a diversão é por conta da casa.</p><span class="tag">✦ CRÉDITOS DE DEMONSTRAÇÃO</span></div>
+<div class="vip-card" id="vipCard"><div class="vip-top"><div><div class="vip-kicker">PROGRAMA DE FIDELIDADE ROYAL</div><div class="vip-rank" id="vipRank">Bronze</div></div><div class="vip-level" id="vipLevel">NÍVEL 1</div></div><div class="vip-track"><div class="vip-fill" id="vipProgress"></div></div><div class="vip-meta"><span id="vipXp">0 XP</span><span id="vipNext">100 XP para Prata</span></div><div class="vip-reward" id="vipReward">Recompensa: membro Bronze do Royal Casino.</div></div>
 <div class="section-head"><h2>Jogos em destaque</h2><span>Escolha sua diversão</span></div>
 <div class="games">
 <article class="game"><div class="art">🎰</div><h3>Royal Slots</h3><p>Gire os rolos e tente combinar os símbolos.</p><button data-open="slots">JOGAR AGORA</button></article>
 <article class="game"><div class="art">🎡</div><h3>Roleta Royal</h3><p>Escolha vermelho, preto ou verde e teste a sorte.</p><button data-open="roulette">JOGAR AGORA</button></article>
 <article class="game soon"><div class="art">🂡</div><h3>Poker VIP</h3><p>Uma nova mesa está sendo preparada.</p><button disabled>EM BREVE</button></article>
 </div>
-<div class="stats"><div class="stat"><small>SEU SALDO</small><b id="homeBalance">1.000</b></div><div class="stat"><small>PARTIDAS</small><b id="totalPlays">0</b></div><div class="stat"><small>SEU NÍVEL</small><b>01</b></div></div>
+<div class="stats"><div class="stat"><small>SEU SALDO</small><b id="homeBalance">1.000</b></div><div class="stat"><small>PARTIDAS</small><b id="totalPlays">0</b></div><div class="stat"><small>SEU NÍVEL VIP</small><b id="homeVipLevel">01</b></div></div>
 </section>
 <section id="games" class="hidden"><div class="section-head"><h2>Todos os jogos</h2><span>Royal Games</span></div><div class="games">
 <article class="game"><div class="art">🎰</div><h3>Royal Slots</h3><p>Máquina caça-níquel clássica.</p><button data-open="slots">ENTRAR NA MESA</button></article>
@@ -108,6 +114,7 @@ renderProfile();update();window.royalApp={getBalance:()=>balance,setBalance:v=>{
   }
   if(profileRes.data){
    window.royalApp.setProfile(profileRes.data.username,profileRes.data.avatar);
+   if(window.renderRoyalVip)window.renderRoyalVip(profileRes.data.experience,profileRes.data.level);
   }
   message('Seu perfil e sua carteira estão sincronizados.');
  }
@@ -157,33 +164,103 @@ renderProfile();update();window.royalApp={getBalance:()=>balance,setBalance:v=>{
  $('slotSpin').onclick=async()=>{
   if(!currentUser){message('Entre na sua conta para jogar com saldo salvo no banco.');return;}
   if(slotBusy||balance<slotBet)return;
-  slotBusy=true;$('slotStatus').textContent='Processando rodada segura...';$('slotToast').textContent='';update();
+  slotBusy=true;if(window.royalAudio)window.royalAudio.play('spin');$('slotStatus').textContent='Processando rodada segura...';$('slotToast').textContent='';update();
   const {data,error}=await sb.rpc('play_game',{p_game_type:'slots',p_bet:slotBet,p_choice:null});
   slotBusy=false;
   if(error){$('slotStatus').textContent='Não foi possível concluir a rodada.';message(error.message);update();return;}
-  window.royalApp.setBalance(data.balance);window.royalApp.setPlays(window.royalApp.getPlays()+1);
+  window.royalApp.setBalance(data.balance);window.royalApp.setPlays(window.royalApp.getPlays()+1);await loadCloud();await loadCloud();
   const names=['🍒','💎','🍀','7️⃣','🔔','⭐'];
   const symbol=names[(Number(data.result.symbol)||1)-1]||'🍒';
   const mult=Number(data.result.multiplier)||0;
   [$('r1'),$('r2'),$('r3')].forEach((el,i)=>el.textContent=i===1?symbol:(mult>0?symbol:names[Math.floor(Math.random()*names.length)]));
-  $('slotStatus').textContent=Number(data.payout)>0?'Você ganhou '+fmt(data.payout)+' créditos!':'Não foi dessa vez. Tente novamente!';
+  if(window.royalAudio)window.royalAudio.play(Number(data.payout)>0?'win':'lose');$('slotStatus').textContent=Number(data.payout)>0?'Você ganhou '+fmt(data.payout)+' créditos!':'Não foi dessa vez. Tente novamente!';
   $('slotToast').textContent='Rodada registrada na sua conta.';
   update();message('Carteira atualizada na nuvem.');
  };
  $('rouletteSpin').onclick=async()=>{
   if(!currentUser){message('Entre na sua conta para jogar com saldo salvo no banco.');return;}
   if(rouletteBusy||balance<rouletteBet)return;
-  rouletteBusy=true;$('rouletteStatus').textContent='Processando rodada segura...';$('rouletteToast').textContent='';update();
+  rouletteBusy=true;if(window.royalAudio)window.royalAudio.play('roulette');$('rouletteStatus').textContent='Processando rodada segura...';$('rouletteToast').textContent='';update();
   const {data,error}=await sb.rpc('play_game',{p_game_type:'roulette',p_bet:rouletteBet,p_choice:chosen});
   rouletteBusy=false;
   if(error){$('rouletteStatus').textContent='Não foi possível concluir a rodada.';message(error.message);update();return;}
   window.royalApp.setBalance(data.balance);window.royalApp.setPlays(window.royalApp.getPlays()+1);
   const color=data.result.color;
+  if(window.royalAudio)window.royalAudio.play(Number(data.payout)>0?'win':'lose');
   const colorName=color==='red'?'VERMELHO':color==='black'?'PRETO':'VERDE';
   $('rouletteStatus').textContent=Number(data.payout)>0?'Saiu '+colorName+'! Você ganhou '+fmt(data.payout)+' créditos.':'Saiu '+colorName+'. Não foi dessa vez.';
   $('rouletteToast').textContent='Rodada registrada na sua conta.';
   update();message('Carteira atualizada na nuvem.');
  };
+})();
+</script>
+
+
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const toggle=$('audioToggle'), slider=$('audioVolume');
+ let ctx=null, master=null, audioOn=false, musicTimer=null, step=0, volume=.35;
+ function tone(freq,duration=.18,level=.08,type='sine',delay=0){
+  if(!ctx||!master||!audioOn)return;
+  const osc=ctx.createOscillator(), gain=ctx.createGain();
+  osc.type=type;osc.frequency.setValueAtTime(freq,ctx.currentTime+delay);
+  gain.gain.setValueAtTime(.0001,ctx.currentTime+delay);
+  gain.gain.exponentialRampToValueAtTime(Math.max(.0002,level),ctx.currentTime+delay+.025);
+  gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+delay+duration);
+  osc.connect(gain);gain.connect(master);osc.start(ctx.currentTime+delay);osc.stop(ctx.currentTime+delay+duration+.04);
+ }
+ function music(){
+  const notes=[261.63,329.63,392,493.88,392,329.63,293.66,349.23,440,523.25,440,349.23];
+  tone(notes[step%notes.length],1.15,.055,'triangle');
+  if(step%3===0)tone(notes[(step+3)%notes.length]/2,1.5,.035,'sine',.05);
+  if(step%6===0)tone(130.81,.8,.025,'sine',.1);
+  step++;
+ }
+ function start(){
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx){toggle.textContent='Áudio indisponível';return;}
+  if(!ctx){ctx=new AudioCtx();master=ctx.createGain();master.gain.value=volume;master.connect(ctx.destination);}
+  ctx.resume();audioOn=true;master.gain.setTargetAtTime(volume,ctx.currentTime,.12);
+  toggle.textContent='♫ Som ligado';toggle.setAttribute('aria-pressed','true');
+  if(!musicTimer){step=0;music();musicTimer=setInterval(music,1050);}
+  tone(523.25,.22,.07,'sine');tone(659.25,.28,.05,'sine',.12);
+ }
+ function stop(){
+  audioOn=false;if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
+  if(ctx&&master)master.gain.setTargetAtTime(0,ctx.currentTime,.08);
+  toggle.textContent='♫ Ativar som';toggle.setAttribute('aria-pressed','false');
+ }
+ function play(kind){
+  if(!audioOn)return;
+  if(kind==='click'){tone(740,.055,.035,'sine');}
+  if(kind==='spin'){[520,440,360,300].forEach((n,i)=>tone(n,.11,.045,'triangle',i*.09));}
+  if(kind==='roulette'){[420,520,390,490,360,450].forEach((n,i)=>tone(n,.075,.045,'square',i*.12));}
+  if(kind==='win'){[523,659,784,1046].forEach((n,i)=>tone(n,.34,.09,'triangle',i*.12));}
+  if(kind==='lose'){[392,330,262].forEach((n,i)=>tone(n,.24,.055,'sine',i*.16));}
+ }
+ toggle.addEventListener('click',()=>audioOn?stop():start());
+ slider.addEventListener('input',()=>{volume=Number(slider.value)/100;if(master&&audioOn)master.gain.setTargetAtTime(volume,ctx.currentTime,.06);});
+ document.addEventListener('click',e=>{if(e.target.closest('button')&&e.target.closest('button')!==toggle)play('click');});
+ window.royalAudio={play};
+ const ranks=[
+  {name:'Bronze',min:0,next:100,reward:'Membro Bronze: acesso à experiência Royal.'},
+  {name:'Prata',min:100,next:300,reward:'Prata: selo prateado no perfil.'},
+  {name:'Ouro',min:300,next:600,reward:'Ouro: identidade dourada no perfil.'},
+  {name:'Platina',min:600,next:1000,reward:'Platina: destaque especial no ranking.'},
+  {name:'Diamante',min:1000,next:null,reward:'Diamante: título máximo de prestígio Royal.'}
+ ];
+ window.renderRoyalVip=(xp,level)=>{
+  xp=Math.max(0,Number(xp)||0);
+  let idx=xp>=1000?4:xp>=600?3:xp>=300?2:xp>=100?1:0;
+  const r=ranks[idx], pct=r.next===null?100:Math.max(0,Math.min(100,(xp-r.min)/(r.next-r.min)*100));
+  $('vipRank').textContent=r.name;$('vipLevel').textContent='NÍVEL '+(idx+1);
+  $('homeVipLevel').textContent=String(idx+1).padStart(2,'0');
+  $('vipProgress').style.width=pct+'%';$('vipXp').textContent=xp.toLocaleString('pt-BR')+' XP';
+  $('vipNext').textContent=r.next===null?'Nível máximo alcançado':(Math.max(0,r.next-xp).toLocaleString('pt-BR')+' XP para '+ranks[idx+1].name);
+  $('vipReward').textContent='Recompensa: '+r.reward;
+ };
+ window.renderRoyalVip(0,1);
 })();
 </script>
 
