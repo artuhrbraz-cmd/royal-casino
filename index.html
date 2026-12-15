@@ -7,12 +7,30 @@
 :root{--gold:#f4c45e;--gold2:#ffe9ad;--bg:#090b13;--panel:#151b2b;--panel2:#1d2639;--muted:#9ba6bb;--line:#ffffff18}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#4a2d54 0,#15182a 42%,#080a11 82%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer}.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px max(15px,calc((100% - 1050px)/2));background:#090b13eF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.brand{font-weight:1000;letter-spacing:1.8px;color:var(--gold);white-space:nowrap}.brand span{color:white}.wallet{border:1px solid #f4c45e66;background:#f4c45e12;color:var(--gold2);padding:8px 12px;border-radius:12px;font-size:11px;white-space:nowrap}.wallet b{font-size:15px;margin-left:5px}.wrap{width:min(100% - 28px,1000px);margin:25px auto 50px}.welcome{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.hello small{color:var(--gold);font-size:10px;letter-spacing:3px;font-weight:900}.hello h1{font-size:clamp(25px,5vw,38px);margin:4px 0}.hello p{color:var(--muted);margin:0;font-size:13px}.profile{display:flex;align-items:center;gap:10px;background:#ffffff0a;border:1px solid var(--line);padding:9px 12px;border-radius:15px}.avatar{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#ffe8a4,#bd8128);color:#241708;font-size:20px}.profile b{display:block;font-size:12px}.profile small{color:var(--muted);font-size:10px}.nav{display:flex;gap:7px;overflow:auto;padding:5px;margin:0 0 20px;background:#090d17aa;border:1px solid var(--line);border-radius:14px}.nav button{flex:1;min-width:90px;border:0;background:transparent;color:var(--muted);padding:11px 14px;border-radius:10px;font-size:12px;font-weight:800}.nav button.active{background:linear-gradient(120deg,#f8d77f,#c38a32);color:#211606}.hero{position:relative;overflow:hidden;padding:clamp(22px,5vw,38px);border:1px solid #f4c45e66;border-radius:22px;background:linear-gradient(110deg,#29233c,#171c2d 60%,#34243a);box-shadow:0 18px 55px #0006}.hero:after{content:"♛";position:absolute;right:7%;top:50%;transform:translateY(-50%);font-size:clamp(90px,20vw,170px);color:#f4c45e12}.hero small{color:var(--gold);letter-spacing:3px;font-weight:900;font-size:10px}.hero h2{font-size:clamp(27px,6vw,43px);margin:7px 0;max-width:600px}.hero p{color:#c0c5d1;font-size:13px;max-width:520px;line-height:1.6}.hero .tag{display:inline-block;margin-top:7px;padding:7px 10px;border-radius:9px;background:#f4c45e17;color:var(--gold2);font-size:10px;font-weight:800}.section-head{display:flex;justify-content:space-between;align-items:end;margin:27px 0 13px}.section-head h2{font-size:17px;margin:0}.section-head span{color:var(--muted);font-size:11px}.games{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.game{min-width:0;padding:17px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#1c2436,#111624);position:relative;overflow:hidden}.game .art{height:105px;display:grid;place-items:center;font-size:56px;background:radial-gradient(circle,#f4c45e20,transparent 68%);margin:-5px 0 8px}.game h3{font-size:14px;margin:0 0 4px}.game p{font-size:11px;color:var(--muted);min-height:32px;margin:0 0 13px}.game button,.gold-btn{width:100%;border:0;border-radius:10px;padding:11px;background:linear-gradient(#ffe5a0,#d69a36);color:#211606;font-weight:950;font-size:11px;letter-spacing:.6px}.game.soon{opacity:.75}.game.soon button{background:#30394c;color:#c3cada}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.stat{padding:14px;border:1px solid var(--line);border-radius:14px;background:#ffffff08}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{display:block;margin-top:4px;font-size:19px;color:var(--gold2)}.panel{border:1px solid #f4c45e55;border-radius:20px;background:linear-gradient(145deg,#20283b,#101522);padding:clamp(16px,4vw,27px);box-shadow:0 18px 50px #0005}.panel-title{text-align:center;color:var(--gold2);font-size:11px;letter-spacing:3px;font-weight:900;margin:0 0 18px}.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;background:#080b13;padding:10px;border-radius:15px}.reel{height:clamp(85px,20vw,125px);display:grid;place-items:center;border-radius:10px;background:linear-gradient(#fff0c9,#d5b46c,#fff0c9);font-size:clamp(40px,10vw,64px);text-shadow:0 2px #fff}.reel.spin{animation:pulse .12s infinite}@keyframes pulse{50%{filter:blur(2px);transform:scale(.98)}}.status{text-align:center;min-height:27px;margin:14px 0;color:var(--gold2);font-weight:750;font-size:13px}.betbox{display:flex;justify-content:center;align-items:center;gap:12px}.betbox button{width:34px;height:34px;border:1px solid var(--line);background:#283247;color:white;border-radius:9px;font-size:20px}.betvalue{text-align:center;min-width:70px}.betvalue small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px}.betvalue b{color:var(--gold);font-size:18px}.spin-btn{display:block;width:min(100%,280px);margin:18px auto 0;padding:14px;border:0;border-radius:12px;background:linear-gradient(#ffe39a,#d99d31);color:#211506;font-weight:1000;letter-spacing:1px}.spin-btn:disabled{opacity:.5}.roulette-wheel{width:min(72vw,280px);aspect-ratio:1;border-radius:50%;margin:8px auto 18px;border:9px solid #bd8734;box-shadow:0 0 0 5px #513719,0 12px 30px #0008;background:conic-gradient(#c92f38 0 30deg,#171b2a 30deg 60deg,#c92f38 60deg 90deg,#171b2a 90deg 120deg,#c92f38 120deg 150deg,#171b2a 150deg 180deg,#c92f38 180deg 210deg,#171b2a 210deg 240deg,#c92f38 240deg 270deg,#171b2a 270deg 300deg,#c92f38 300deg 330deg,#171b2a 330deg);display:grid;place-items:center;transition:transform 2.8s cubic-bezier(.12,.72,.12,1)}.wheel-center{width:27%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#ffe8a1,#9d6823);color:#261808;font-weight:1000;font-size:24px;border:4px solid #f6d17b}.choices{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.choices button{padding:10px 15px;border:1px solid var(--line);border-radius:10px;background:#252e42;color:white;font-size:12px}.choices button.selected{border-color:var(--gold);color:var(--gold2);background:#f4c45e18}.rank-list{border:1px solid var(--line);border-radius:15px;overflow:hidden}.rank-row{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid var(--line);font-size:13px}.rank-row:last-child{border:0}.rank-num{color:var(--gold);font-weight:1000;width:22px}.rank-row .points{margin-left:auto;color:var(--gold2);font-weight:800}.hidden{display:none!important}.notice{text-align:center;color:#7f899d;font-size:10px;line-height:1.5;margin:20px 8px}footer{text-align:center;color:#667087;font-size:10px;padding:15px}.toast{color:var(--gold2);text-align:center;font-size:12px;min-height:18px;margin-top:12px}@media(max-width:650px){.games{grid-template-columns:1fr 1fr}.game:last-child{grid-column:span 2}.welcome{align-items:flex-start}.profile{padding:7px}.stats{grid-template-columns:1fr 1fr 1fr}.stat{padding:10px}.stat b{font-size:16px}}@media(max-width:390px){.games{grid-template-columns:1fr}.game:last-child{grid-column:auto}.profile small{display:none}}
 
 .profile{cursor:pointer;transition:.2s}.profile:active{transform:scale(.98)}.profile-edit{font-size:10px;color:var(--gold);margin-left:3px}.modal{position:fixed;inset:0;z-index:20;background:#05070dd9;display:none;place-items:center;padding:18px}.modal.open{display:grid}.modal-card{width:min(100%,390px);padding:24px;border:1px solid #f4c45e77;border-radius:20px;background:linear-gradient(145deg,#252b3d,#101522);box-shadow:0 25px 80px #000b}.modal-card h2{margin:0 0 5px;color:var(--gold2);font-size:21px}.modal-card p{margin:0 0 18px;color:var(--muted);font-size:12px}.modal-card label{display:block;margin:13px 0 6px;color:#d9dfeb;font-size:11px;font-weight:800}.modal-card input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0c1120;color:white;font:inherit;outline:none}.avatar-options{display:flex;gap:8px;flex-wrap:wrap}.avatar-options button{width:43px;height:43px;border-radius:11px;border:1px solid var(--line);background:#ffffff0b;font-size:23px}.avatar-options button.selected{border-color:var(--gold);background:#f4c45e22}.modal-actions{display:flex;gap:9px;margin-top:20px}.modal-actions button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--line);background:#ffffff0b;color:white;font-weight:800}.modal-actions .save-profile{border:0;background:linear-gradient(#ffe5a0,#d69a36);color:#211606}
+
+.auth-panel{margin:-7px 0 19px;padding:14px;border:1px solid #f4c45e44;border-radius:15px;background:#111827cc;display:grid;gap:10px}.auth-heading{display:flex;justify-content:space-between;gap:10px;align-items:center}.auth-heading b{color:var(--gold2);font-size:12px}.auth-heading span{color:var(--muted);font-size:10px;text-align:right}.auth-fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.auth-fields input{min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#080d18;color:#fff;font:inherit;font-size:11px}.auth-actions{display:flex;gap:8px}.auth-actions button,.auth-logout{border:0;border-radius:9px;padding:9px 14px;background:linear-gradient(#ffe5a0,#d69a36);color:#211606;font-size:11px;font-weight:900}.auth-actions button+button{background:#283247;color:#fff;border:1px solid var(--line)}.auth-message{font-size:11px;color:var(--gold2);min-height:14px}.auth-logout{justify-self:start;background:#30394c;color:#fff}.auth-panel.logged-in .auth-fields,.auth-panel.logged-in .auth-actions{display:none}@media(max-width:650px){.auth-fields{grid-template-columns:1fr}.auth-heading{align-items:flex-start;flex-direction:column}.auth-heading span{text-align:left}}
+
 </style>
 </head>
 <body>
 <header class="topbar"><div class="brand">♛ ROYAL <span>CASINO</span></div><div class="wallet">CARTEIRA <b id="balance">1.000</b> créditos</div></header>
 <main class="wrap">
 <div class="welcome"><div class="hello"><small>SUA SALA VIP</small><h1>Bem-vindo, <span id="greeting">Jogador</span>!</h1><p>Escolha seu jogo e aproveite a experiência.</p></div><button class="profile" id="openProfile" type="button" aria-label="Editar perfil"><div class="avatar" id="profileAvatar">♛</div><div><b id="profileName">Jogador</b><small>Nível 1 · Membro VIP <span class="profile-edit">✎ editar</span></small></div></button></div>
+
+<div class="auth-panel" id="authPanel">
+ <div class="auth-heading"><b id="authHeading">Conta Royal</b><span id="authState">Entre para salvar seu progresso na nuvem.</span></div>
+ <div class="auth-fields" id="authFields">
+  <input id="authEmail" type="email" autocomplete="email" placeholder="Seu e-mail">
+  <input id="authPassword" type="password" autocomplete="current-password" placeholder="Senha (mínimo 6 caracteres)">
+  <input id="authUsername" type="text" maxlength="18" autocomplete="nickname" placeholder="Nome de jogador (no cadastro)">
+ </div>
+ <div class="auth-actions" id="authActions">
+  <button type="button" id="authLogin">Entrar</button><button type="button" id="authSignup">Criar conta</button>
+ </div>
+ <button type="button" id="authLogout" class="auth-logout hidden">Sair da conta</button>
+ <div class="auth-message" id="authMessage" aria-live="polite"></div>
+</div>
+
 <nav class="nav"><button class="active" data-page="home">⌂ Início</button><button data-page="games">♛ Jogos</button><button data-page="ranking">🏆 Ranking</button></nav>
 <section id="home">
 <div class="hero"><small>♛ EXPERIÊNCIA EXCLUSIVA</small><h2>O seu lugar é na mesa.</h2><p>Entre no clima, teste sua sorte e acumule pontos no Royal Casino. Aqui a diversão é por conta da casa.</p><span class="tag">✦ CRÉDITOS DE DEMONSTRAÇÃO</span></div>
@@ -56,4 +74,123 @@ $('profileModal').addEventListener('click',e=>{if(e.target===$('profileModal'))c
 document.querySelectorAll('[data-avatar]').forEach(b=>b.onclick=()=>{savedAvatar=b.dataset.avatar;document.querySelectorAll('[data-avatar]').forEach(x=>x.classList.toggle('selected',x===b))});
 $('saveProfile').onclick=()=>{const name=$('playerNameInput').value.trim().replace(/\s+/g,' ');if(!name){$('playerNameInput').focus();return}savedName=name;savedAvatar=document.querySelector('[data-avatar].selected')?.dataset.avatar||savedAvatar;localStorage.setItem('royalPlayerName',savedName);localStorage.setItem('royalPlayerAvatar',savedAvatar);renderProfile();closeProfile()};
 renderProfile();update()})();
-</script></body></html>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{
+ const SUPABASE_URL='https://xlazpgwsxilrjtvohyij.supabase.co';
+ const SUPABASE_KEY='sb_publishable_i5dism7cXa4dAj2G0vEhwQ_IhK8nnK3';
+ if(!window.supabase?.createClient){document.getElementById('authMessage').textContent='Não foi possível carregar a conexão. Atualize a página.';return;}
+ const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ window.royalSupabase=sb;
+ let currentUser=null;
+ const $=id=>document.getElementById(id);
+ const message=(txt)=>{$('authMessage').textContent=txt;};
+ const fmt=n=>Math.floor(Number(n)||0).toLocaleString('pt-BR');
+ function showAuth(user){
+  currentUser=user||null;
+  $('authPanel').classList.toggle('logged-in',!!user);
+  $('authHeading').textContent=user?'Conta conectada':'Conta Royal';
+  $('authState').textContent=user?('Conectado: '+user.email):'Entre para salvar seu progresso na nuvem.';
+  $('authLogout').classList.toggle('hidden',!user);
+  $('authUsername').classList.toggle('hidden',!!user);
+  $('authPassword').autocomplete=user?'off':'current-password';
+ }
+ async function loadCloud(){
+  if(!currentUser)return;
+  const [walletRes,profileRes]=await Promise.all([
+   sb.from('wallets').select('balance').eq('user_id',currentUser.id).maybeSingle(),
+   sb.from('profiles').select('username,avatar,level,experience').eq('id',currentUser.id).maybeSingle()
+  ]);
+  if(walletRes.error||profileRes.error){message('Conectado, mas houve um erro ao carregar seus dados.');return;}
+  if(walletRes.data){
+   balance=Number(walletRes.data.balance);
+   localStorage.setItem('royalBalance',String(balance));
+   update();
+  }
+  if(profileRes.data){
+   savedName=profileRes.data.username||'Jogador';
+   savedAvatar=profileRes.data.avatar||'♛';
+   localStorage.setItem('royalPlayerName',savedName);
+   localStorage.setItem('royalPlayerAvatar',savedAvatar);
+   renderProfile();
+  }
+  message('Seu perfil e sua carteira estão sincronizados.');
+ }
+ async function authAction(kind){
+  const email=$('authEmail').value.trim();
+  const password=$('authPassword').value;
+  const username=$('authUsername').value.trim().replace(/\s+/g,' ');
+  if(!email||!password){message('Informe e-mail e senha.');return;}
+  if(password.length<6){message('A senha precisa ter pelo menos 6 caracteres.');return;}
+  message(kind==='signup'?'Criando sua conta...':'Entrando...');
+  let result;
+  if(kind==='signup'){
+   result=await sb.auth.signUp({email,password,options:{data:{username:username||'Jogador'}}});
+  }else{
+   result=await sb.auth.signInWithPassword({email,password});
+  }
+  if(result.error){message(result.error.message);return;}
+  if(kind==='signup'&&!result.data.session){
+   message('Cadastro criado! Confirme seu e-mail e depois entre na sua conta.');
+   return;
+  }
+  if(result.data.user){showAuth(result.data.user);await loadCloud();}
+ }
+ $('authLogin').onclick=()=>authAction('login');
+ $('authSignup').onclick=()=>authAction('signup');
+ $('authLogout').onclick=async()=>{
+  const {error}=await sb.auth.signOut();
+  if(error){message(error.message);return;}
+  currentUser=null;showAuth(null);message('Você saiu da sua conta.'); 
+ };
+ sb.auth.onAuthStateChange((event,session)=>{
+  showAuth(session?.user||null);
+  if(session?.user)setTimeout(loadCloud,0);
+ });
+ sb.auth.getSession().then(({data})=>{
+  showAuth(data.session?.user||null);
+  if(data.session?.user)loadCloud();
+ });
+ const oldSave=$('saveProfile').onclick;
+ $('saveProfile').onclick=async()=>{
+  oldSave?.();
+  if(!currentUser)return;
+  const {error}=await sb.from('profiles').update({username:savedName,avatar:savedAvatar,updated_at:new Date().toISOString()}).eq('id',currentUser.id);
+  if(error)message('Perfil salvo neste aparelho, mas não foi sincronizado: '+error.message);
+  else message('Perfil VIP sincronizado com sua conta.');
+ };
+ $('slotSpin').onclick=async()=>{
+  if(!currentUser){message('Entre na sua conta para jogar com saldo salvo no banco.');return;}
+  if(slotBusy||balance<slotBet)return;
+  slotBusy=true;$('slotStatus').textContent='Processando rodada segura...';$('slotToast').textContent='';update();
+  const {data,error}=await sb.rpc('play_game',{p_game_type:'slots',p_bet:slotBet,p_choice:null});
+  slotBusy=false;
+  if(error){$('slotStatus').textContent='Não foi possível concluir a rodada.';message(error.message);update();return;}
+  balance=Number(data.balance);plays++;localStorage.setItem('royalPlays',String(plays));localStorage.setItem('royalBalance',String(balance));
+  const names=['🍒','💎','🍀','7️⃣','🔔','⭐'];
+  const symbol=names[(Number(data.result.symbol)||1)-1]||'🍒';
+  const mult=Number(data.result.multiplier)||0;
+  [$('r1'),$('r2'),$('r3')].forEach((el,i)=>el.textContent=i===1?symbol:(mult>0?symbol:names[Math.floor(Math.random()*names.length)]));
+  $('slotStatus').textContent=Number(data.payout)>0?'Você ganhou '+fmt(data.payout)+' créditos!':'Não foi dessa vez. Tente novamente!';
+  $('slotToast').textContent='Rodada registrada na sua conta.';
+  update();message('Carteira atualizada na nuvem.');
+ };
+ $('rouletteSpin').onclick=async()=>{
+  if(!currentUser){message('Entre na sua conta para jogar com saldo salvo no banco.');return;}
+  if(rouletteBusy||balance<rouletteBet)return;
+  rouletteBusy=true;$('rouletteStatus').textContent='Processando rodada segura...';$('rouletteToast').textContent='';update();
+  const {data,error}=await sb.rpc('play_game',{p_game_type:'roulette',p_bet:rouletteBet,p_choice:chosen});
+  rouletteBusy=false;
+  if(error){$('rouletteStatus').textContent='Não foi possível concluir a rodada.';message(error.message);update();return;}
+  balance=Number(data.balance);plays++;localStorage.setItem('royalPlays',String(plays));localStorage.setItem('royalBalance',String(balance));
+  const color=data.result.color;
+  const colorName=color==='red'?'VERMELHO':color==='black'?'PRETO':'VERDE';
+  $('rouletteStatus').textContent=Number(data.payout)>0?'Saiu '+colorName+'! Você ganhou '+fmt(data.payout)+' créditos.':'Saiu '+colorName+'. Não foi dessa vez.';
+  $('rouletteToast').textContent='Rodada registrada na sua conta.';
+  update();message('Carteira atualizada na nuvem.');
+ };
+})();
+</script>
+
+</body></html>
