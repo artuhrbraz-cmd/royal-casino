@@ -18,7 +18,7 @@
 </style>
 </head>
 <body>
-<header class="topbar"><div class="brand">♛ ROYAL <span>CASINO</span></div><div class="wallet">CARTEIRA <b id="balance">1.000</b> créditos</div><div class="audio-controls"><button class="audio-toggle" id="audioToggle" type="button" aria-pressed="false">♫ Ativar som</button><input id="audioVolume" type="range" min="0" max="100" value="35" aria-label="Volume do cassino"><span class="audio-caption">VOLUME</span></div></header>
+<header class="topbar"><div class="brand">♛ ROYAL <span>CASINO</span></div><div class="wallet">CARTEIRA <b id="balance">1.000</b> créditos</div><div class="audio-controls"><button class="audio-toggle" id="audioToggle" type="button" aria-pressed="false">♫ Som automático</button><input id="audioVolume" type="range" min="0" max="100" value="70" aria-label="Volume do cassino"><span class="audio-caption">VOLUME</span></div></header>
 <main class="wrap">
 <div class="welcome"><div class="hello"><small>SUA SALA VIP</small><h1>Bem-vindo, <span id="greeting">Jogador</span>!</h1><p>Escolha seu jogo e aproveite a experiência.</p></div><button class="profile" id="openProfile" type="button" aria-label="Editar perfil"><div class="avatar" id="profileAvatar">♛</div><div><b id="profileName">Jogador</b><small><span id="vipProfileLabel">Bronze · Nível 1</span> <span class="profile-edit">✎ editar</span></small></div></button></div>
 
@@ -79,7 +79,7 @@ $('cancelProfile').onclick=closeProfile;
 $('profileModal').addEventListener('click',e=>{if(e.target===$('profileModal'))closeProfile()});
 document.querySelectorAll('[data-avatar]').forEach(b=>b.onclick=()=>{savedAvatar=b.dataset.avatar;document.querySelectorAll('[data-avatar]').forEach(x=>x.classList.toggle('selected',x===b))});
 $('saveProfile').onclick=()=>{const name=$('playerNameInput').value.trim().replace(/\s+/g,' ');if(!name){$('playerNameInput').focus();return}savedName=name;savedAvatar=document.querySelector('[data-avatar].selected')?.dataset.avatar||savedAvatar;localStorage.setItem('royalPlayerName',savedName);localStorage.setItem('royalPlayerAvatar',savedAvatar);renderProfile();closeProfile()};
-renderProfile();update();window.royalApp={getBalance:()=>balance,setBalance:v=>{balance=Number(v)||0;save()},getPlays:()=>plays,setPlays:v=>{plays=Number(v)||0;localStorage.setItem('royalPlays',String(plays));update()},setProfile:(name,avatar)=>{savedName=name||'Jogador';savedAvatar=avatar||'♛';localStorage.setItem('royalPlayerName',savedName);localStorage.setItem('royalPlayerAvatar',savedAvatar);renderProfile()},getState:()=>({balance,plays,slotBet,rouletteBet,slotBusy,rouletteBusy,chosen}),setBusy:(game,value)=>{if(game==='slots')slotBusy=value;else rouletteBusy=value;update()},refresh:update})() ;
+renderProfile();update();window.royalApp={getBalance:()=>balance,setBalance:v=>{balance=Number(v)||0;save()},getPlays:()=>plays,setPlays:v=>{plays=Number(v)||0;localStorage.setItem('royalPlays',String(plays));update()},setProfile:(name,avatar)=>{savedName=name||'Jogador';savedAvatar=avatar||'♛';localStorage.setItem('royalPlayerName',savedName);localStorage.setItem('royalPlayerAvatar',savedAvatar);renderProfile()},getState:()=>({balance,plays,slotBet,rouletteBet,slotBusy,rouletteBusy,chosen}),getProfile:()=>({name:savedName,avatar:savedAvatar}),setBusy:(game,value)=>{if(game==='slots')slotBusy=value;else rouletteBusy=value;update()},refresh:update})() ;
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -157,7 +157,8 @@ renderProfile();update();window.royalApp={getBalance:()=>balance,setBalance:v=>{
  $('saveProfile').onclick=async()=>{
   oldSave?.();
   if(!currentUser)return;
-  const {error}=await sb.from('profiles').update({username:savedName,avatar:savedAvatar,updated_at:new Date().toISOString()}).eq('id',currentUser.id);
+  const profile=window.royalApp.getProfile();
+  const {error}=await sb.from('profiles').update({username:profile.name,avatar:profile.avatar,updated_at:new Date().toISOString()}).eq('id',currentUser.id);
   if(error)message('Perfil salvo neste aparelho, mas não foi sincronizado: '+error.message);
   else message('Perfil VIP sincronizado com sua conta.');
  };
@@ -168,8 +169,8 @@ renderProfile();update();window.royalApp={getBalance:()=>balance,setBalance:v=>{
   app.setBusy('slots',true);if(window.royalAudio)window.royalAudio.play('spin');
   $('slotStatus').textContent='Girando as roletas...';$('slotToast').textContent='';
   const reels=[$('r1'),$('r2'),$('r3')];reels.forEach(el=>el.classList.add('spin'));
-  const {data,error}=await sb.rpc('play_game',{p_game_type:'slots',p_bet:state.slotBet,p_choice:null});
-  app.setBusy('slots',false);reels.forEach(el=>el.classList.remove('spin'));
+  let response;try{response=await sb.rpc('play_game',{p_game_type:'slots',p_bet:state.slotBet,p_choice:null});}catch(err){app.setBusy('slots',false);reels.forEach(el=>el.classList.remove('spin'));$('slotStatus').textContent='Falha de conexão. Tente novamente.';message(err.message||'Erro de conexão.');return;}
+  const {data,error}=response;app.setBusy('slots',false);reels.forEach(el=>el.classList.remove('spin'));
   if(error){$('slotStatus').textContent='Não foi possível concluir a rodada.';message(error.message);app.refresh();return;}
   app.setBalance(data.balance);app.setPlays(app.getState().plays+1);
   const names=['🍒','💎','🍀','7️⃣','🔔','⭐'];
@@ -188,8 +189,8 @@ renderProfile();update();window.royalApp={getBalance:()=>balance,setBalance:v=>{
   if(state.rouletteBusy||state.balance<state.rouletteBet)return;
   app.setBusy('roulette',true);if(window.royalAudio)window.royalAudio.play('roulette');
   $('rouletteStatus').textContent='A bolinha está girando...';$('rouletteToast').textContent='';
-  const {data,error}=await sb.rpc('play_game',{p_game_type:'roulette',p_bet:state.rouletteBet,p_choice:state.chosen});
-  app.setBusy('roulette',false);
+  let response;try{response=await sb.rpc('play_game',{p_game_type:'roulette',p_bet:state.rouletteBet,p_choice:state.chosen});}catch(err){app.setBusy('roulette',false);$('rouletteStatus').textContent='Falha de conexão. Tente novamente.';message(err.message||'Erro de conexão.');return;}
+  const {data,error}=response;app.setBusy('roulette',false);
   if(error){$('rouletteStatus').textContent='Não foi possível concluir a rodada.';message(error.message);app.refresh();return;}
   app.setBalance(data.balance);app.setPlays(app.getState().plays+1);
   const color=data.result.color,colorName=color==='red'?'VERMELHO':color==='black'?'PRETO':'VERDE';
