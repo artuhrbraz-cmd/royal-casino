@@ -73,7 +73,7 @@ $('cancelProfile').onclick=closeProfile;
 $('profileModal').addEventListener('click',e=>{if(e.target===$('profileModal'))closeProfile()});
 document.querySelectorAll('[data-avatar]').forEach(b=>b.onclick=()=>{savedAvatar=b.dataset.avatar;document.querySelectorAll('[data-avatar]').forEach(x=>x.classList.toggle('selected',x===b))});
 $('saveProfile').onclick=()=>{const name=$('playerNameInput').value.trim().replace(/\s+/g,' ');if(!name){$('playerNameInput').focus();return}savedName=name;savedAvatar=document.querySelector('[data-avatar].selected')?.dataset.avatar||savedAvatar;localStorage.setItem('royalPlayerName',savedName);localStorage.setItem('royalPlayerAvatar',savedAvatar);renderProfile();closeProfile()};
-renderProfile();update()})();
+renderProfile();update();window.royalApp={getBalance:()=>balance,setBalance:v=>{balance=Number(v)||0;save()},getPlays:()=>plays,setPlays:v=>{plays=Number(v)||0;localStorage.setItem('royalPlays',String(plays));update()},setProfile:(name,avatar)=>{savedName=name||'Jogador';savedAvatar=avatar||'♛';localStorage.setItem('royalPlayerName',savedName);localStorage.setItem('royalPlayerAvatar',savedAvatar);renderProfile()}})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -104,16 +104,10 @@ renderProfile();update()})();
   ]);
   if(walletRes.error||profileRes.error){message('Conectado, mas houve um erro ao carregar seus dados.');return;}
   if(walletRes.data){
-   balance=Number(walletRes.data.balance);
-   localStorage.setItem('royalBalance',String(balance));
-   update();
+   window.royalApp.setBalance(walletRes.data.balance);
   }
   if(profileRes.data){
-   savedName=profileRes.data.username||'Jogador';
-   savedAvatar=profileRes.data.avatar||'♛';
-   localStorage.setItem('royalPlayerName',savedName);
-   localStorage.setItem('royalPlayerAvatar',savedAvatar);
-   renderProfile();
+   window.royalApp.setProfile(profileRes.data.username,profileRes.data.avatar);
   }
   message('Seu perfil e sua carteira estão sincronizados.');
  }
@@ -167,7 +161,7 @@ renderProfile();update()})();
   const {data,error}=await sb.rpc('play_game',{p_game_type:'slots',p_bet:slotBet,p_choice:null});
   slotBusy=false;
   if(error){$('slotStatus').textContent='Não foi possível concluir a rodada.';message(error.message);update();return;}
-  balance=Number(data.balance);plays++;localStorage.setItem('royalPlays',String(plays));localStorage.setItem('royalBalance',String(balance));
+  window.royalApp.setBalance(data.balance);window.royalApp.setPlays(window.royalApp.getPlays()+1);
   const names=['🍒','💎','🍀','7️⃣','🔔','⭐'];
   const symbol=names[(Number(data.result.symbol)||1)-1]||'🍒';
   const mult=Number(data.result.multiplier)||0;
