@@ -79,7 +79,7 @@ $('cancelProfile').onclick=closeProfile;
 $('profileModal').addEventListener('click',e=>{if(e.target===$('profileModal'))closeProfile()});
 document.querySelectorAll('[data-avatar]').forEach(b=>b.onclick=()=>{savedAvatar=b.dataset.avatar;document.querySelectorAll('[data-avatar]').forEach(x=>x.classList.toggle('selected',x===b))});
 $('saveProfile').onclick=()=>{const name=$('playerNameInput').value.trim().replace(/\s+/g,' ');if(!name){$('playerNameInput').focus();return}savedName=name;savedAvatar=document.querySelector('[data-avatar].selected')?.dataset.avatar||savedAvatar;localStorage.setItem('royalPlayerName',savedName);localStorage.setItem('royalPlayerAvatar',savedAvatar);renderProfile();closeProfile()};
-renderProfile();update();window.royalApp={getBalance:()=>balance,setBalance:v=>{balance=Number(v)||0;save()},getPlays:()=>plays,setPlays:v=>{plays=Number(v)||0;localStorage.setItem('royalPlays',String(plays));update()},setProfile:(name,avatar)=>{savedName=name||'Jogador';savedAvatar=avatar||'♛';localStorage.setItem('royalPlayerName',savedName);localStorage.setItem('royalPlayerAvatar',savedAvatar);renderProfile()}})();
+renderProfile();update();window.royalApp={getBalance:()=>balance,setBalance:v=>{balance=Number(v)||0;save()},getPlays:()=>plays,setPlays:v=>{plays=Number(v)||0;localStorage.setItem('royalPlays',String(plays));update()},setProfile:(name,avatar)=>{savedName=name||'Jogador';savedAvatar=avatar||'♛';localStorage.setItem('royalPlayerName',savedName);localStorage.setItem('royalPlayerAvatar',savedAvatar);renderProfile()},getState:()=>({balance,plays,slotBet,rouletteBet,slotBusy,rouletteBusy,chosen}),setBusy:(game,value)=>{if(game==='slots')slotBusy=value;else rouletteBusy=value;update()},refresh:update})() ;
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -162,35 +162,42 @@ renderProfile();update();window.royalApp={getBalance:()=>balance,setBalance:v=>{
   else message('Perfil VIP sincronizado com sua conta.');
  };
  $('slotSpin').onclick=async()=>{
+  const app=window.royalApp,state=app.getState();
   if(!currentUser){message('Entre na sua conta para jogar com saldo salvo no banco.');return;}
-  if(slotBusy||balance<slotBet)return;
-  slotBusy=true;if(window.royalAudio)window.royalAudio.play('spin');$('slotStatus').textContent='Processando rodada segura...';$('slotToast').textContent='';update();
-  const {data,error}=await sb.rpc('play_game',{p_game_type:'slots',p_bet:slotBet,p_choice:null});
-  slotBusy=false;
-  if(error){$('slotStatus').textContent='Não foi possível concluir a rodada.';message(error.message);update();return;}
-  window.royalApp.setBalance(data.balance);window.royalApp.setPlays(window.royalApp.getPlays()+1);await loadCloud();await loadCloud();
+  if(state.slotBusy||state.balance<state.slotBet)return;
+  app.setBusy('slots',true);if(window.royalAudio)window.royalAudio.play('spin');
+  $('slotStatus').textContent='Girando as roletas...';$('slotToast').textContent='';
+  const reels=[$('r1'),$('r2'),$('r3')];reels.forEach(el=>el.classList.add('spin'));
+  const {data,error}=await sb.rpc('play_game',{p_game_type:'slots',p_bet:state.slotBet,p_choice:null});
+  app.setBusy('slots',false);reels.forEach(el=>el.classList.remove('spin'));
+  if(error){$('slotStatus').textContent='Não foi possível concluir a rodada.';message(error.message);app.refresh();return;}
+  app.setBalance(data.balance);app.setPlays(app.getState().plays+1);
   const names=['🍒','💎','🍀','7️⃣','🔔','⭐'];
   const symbol=names[(Number(data.result.symbol)||1)-1]||'🍒';
   const mult=Number(data.result.multiplier)||0;
-  [$('r1'),$('r2'),$('r3')].forEach((el,i)=>el.textContent=i===1?symbol:(mult>0?symbol:names[Math.floor(Math.random()*names.length)]));
-  if(window.royalAudio)window.royalAudio.play(Number(data.payout)>0?'win':'lose');$('slotStatus').textContent=Number(data.payout)>0?'Você ganhou '+fmt(data.payout)+' créditos!':'Não foi dessa vez. Tente novamente!';
+  const result=mult>0?[symbol,symbol,symbol]:[names[Math.floor(Math.random()*6)],symbol,names[Math.floor(Math.random()*6)]];
+  reels.forEach((el,i)=>el.textContent=result[i]);
+  if(window.royalAudio)window.royalAudio.play(Number(data.payout)>0?'win':'lose');
+  $('slotStatus').textContent=Number(data.payout)>0?'Você ganhou '+fmt(data.payout)+' créditos!':'Não foi dessa vez. Tente novamente!';
   $('slotToast').textContent='Rodada registrada na sua conta.';
-  update();message('Carteira atualizada na nuvem.');
+  app.refresh();await loadCloud();message('Carteira e XP atualizados na nuvem.');
  };
  $('rouletteSpin').onclick=async()=>{
+  const app=window.royalApp,state=app.getState();
   if(!currentUser){message('Entre na sua conta para jogar com saldo salvo no banco.');return;}
-  if(rouletteBusy||balance<rouletteBet)return;
-  rouletteBusy=true;if(window.royalAudio)window.royalAudio.play('roulette');$('rouletteStatus').textContent='Processando rodada segura...';$('rouletteToast').textContent='';update();
-  const {data,error}=await sb.rpc('play_game',{p_game_type:'roulette',p_bet:rouletteBet,p_choice:chosen});
-  rouletteBusy=false;
-  if(error){$('rouletteStatus').textContent='Não foi possível concluir a rodada.';message(error.message);update();return;}
-  window.royalApp.setBalance(data.balance);window.royalApp.setPlays(window.royalApp.getPlays()+1);
-  const color=data.result.color;
+  if(state.rouletteBusy||state.balance<state.rouletteBet)return;
+  app.setBusy('roulette',true);if(window.royalAudio)window.royalAudio.play('roulette');
+  $('rouletteStatus').textContent='A bolinha está girando...';$('rouletteToast').textContent='';
+  const {data,error}=await sb.rpc('play_game',{p_game_type:'roulette',p_bet:state.rouletteBet,p_choice:state.chosen});
+  app.setBusy('roulette',false);
+  if(error){$('rouletteStatus').textContent='Não foi possível concluir a rodada.';message(error.message);app.refresh();return;}
+  app.setBalance(data.balance);app.setPlays(app.getState().plays+1);
+  const color=data.result.color,colorName=color==='red'?'VERMELHO':color==='black'?'PRETO':'VERDE';
+  $('wheel').style.transform='rotate('+(1800+Math.floor(Math.random()*360))+'deg)';
   if(window.royalAudio)window.royalAudio.play(Number(data.payout)>0?'win':'lose');
-  const colorName=color==='red'?'VERMELHO':color==='black'?'PRETO':'VERDE';
   $('rouletteStatus').textContent=Number(data.payout)>0?'Saiu '+colorName+'! Você ganhou '+fmt(data.payout)+' créditos.':'Saiu '+colorName+'. Não foi dessa vez.';
   $('rouletteToast').textContent='Rodada registrada na sua conta.';
-  update();message('Carteira atualizada na nuvem.');
+  app.refresh();await loadCloud();message('Carteira e XP atualizados na nuvem.');
  };
 })();
 </script>
@@ -200,7 +207,7 @@ renderProfile();update();window.royalApp={getBalance:()=>balance,setBalance:v=>{
 (()=> {
  const $=id=>document.getElementById(id);
  const toggle=$('audioToggle'), slider=$('audioVolume');
- let ctx=null, master=null, audioOn=false, musicTimer=null, step=0, volume=.35;
+ let ctx=null, master=null, audioOn=false, musicTimer=null, step=0, volume=.70;
  function tone(freq,duration=.18,level=.08,type='sine',delay=0){
   if(!ctx||!master||!audioOn)return;
   const osc=ctx.createOscillator(), gain=ctx.createGain();
@@ -218,6 +225,7 @@ renderProfile();update();window.royalApp={getBalance:()=>balance,setBalance:v=>{
   step++;
  }
  function start(){
+  if(audioOn){if(ctx&&ctx.state==='suspended')ctx.resume();return;}
   const AudioCtx=window.AudioContext||window.webkitAudioContext;
   if(!AudioCtx){toggle.textContent='Áudio indisponível';return;}
   if(!ctx){ctx=new AudioCtx();master=ctx.createGain();master.gain.value=volume;master.connect(ctx.destination);}
@@ -239,8 +247,13 @@ renderProfile();update();window.royalApp={getBalance:()=>balance,setBalance:v=>{
   if(kind==='win'){[523,659,784,1046].forEach((n,i)=>tone(n,.34,.09,'triangle',i*.12));}
   if(kind==='lose'){[392,330,262].forEach((n,i)=>tone(n,.24,.055,'sine',i*.16));}
  }
- toggle.addEventListener('click',()=>audioOn?stop():start());
- slider.addEventListener('input',()=>{volume=Number(slider.value)/100;if(master&&audioOn)master.gain.setTargetAtTime(volume,ctx.currentTime,.06);});
+ toggle.textContent='♫ SOM AUTOMÁTICO';toggle.setAttribute('aria-label','A música começa ao tocar na página');
+ slider.value='70';slider.addEventListener('input',()=>{volume=Number(slider.value)/100;if(master&&audioOn)master.gain.setTargetAtTime(volume,ctx.currentTime,.06);});
+ const unlockAudio=()=>start();
+ document.addEventListener('pointerdown',unlockAudio,{once:true,capture:true});
+ document.addEventListener('keydown',unlockAudio,{once:true,capture:true});
+ document.addEventListener('touchstart',unlockAudio,{once:true,capture:true,passive:true});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&audioOn&&ctx&&ctx.state==='suspended')ctx.resume();});
  document.addEventListener('click',e=>{if(e.target.closest('button')&&e.target.closest('button')!==toggle)play('click');});
  window.royalAudio={play};
  const ranks=[
