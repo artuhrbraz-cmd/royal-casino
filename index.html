@@ -54,6 +54,6 @@ $('openProfile').onclick=openProfile;
 $('cancelProfile').onclick=closeProfile;
 $('profileModal').addEventListener('click',e=>{if(e.target===$('profileModal'))closeProfile()});
 document.querySelectorAll('[data-avatar]').forEach(b=>b.onclick=()=>{savedAvatar=b.dataset.avatar;document.querySelectorAll('[data-avatar]').forEach(x=>x.classList.toggle('selected',x===b))});
-$('saveProfile').onclick=()=>{const name=$('playerNameInput').value.trim().replace(/\\s+/g,' ');if(!name){$('playerNameInput').focus();return}savedName=name;savedAvatar=document.querySelector('[data-avatar].selected')?.dataset.avatar||savedAvatar;localStorage.setItem('royalPlayerName',savedName);localStorage.setItem('royalPlayerAvatar',savedAvatar);renderProfile();closeProfile()};
+$('saveProfile').onclick=()=>{const name=$('playerNameInput').value.trim().replace(/\s+/g,' ');if(!name){$('playerNameInput').focus();return}savedName=name;savedAvatar=document.querySelector('[data-avatar].selected')?.dataset.avatar||savedAvatar;localStorage.setItem('royalPlayerName',savedName);localStorage.setItem('royalPlayerAvatar',savedAvatar);renderProfile();closeProfile()};
 renderProfile();update()})();
 </script></body></html>
