@@ -177,7 +177,7 @@ renderProfile();update();window.royalApp={getBalance:()=>balance,setBalance:v=>{
   const {data,error}=await sb.rpc('play_game',{p_game_type:'roulette',p_bet:rouletteBet,p_choice:chosen});
   rouletteBusy=false;
   if(error){$('rouletteStatus').textContent='Não foi possível concluir a rodada.';message(error.message);update();return;}
-  balance=Number(data.balance);plays++;localStorage.setItem('royalPlays',String(plays));localStorage.setItem('royalBalance',String(balance));
+  window.royalApp.setBalance(data.balance);window.royalApp.setPlays(window.royalApp.getPlays()+1);
   const color=data.result.color;
   const colorName=color==='red'?'VERMELHO':color==='black'?'PRETO':'VERDE';
   $('rouletteStatus').textContent=Number(data.payout)>0?'Saiu '+colorName+'! Você ganhou '+fmt(data.payout)+' créditos.':'Saiu '+colorName+'. Não foi dessa vez.';
